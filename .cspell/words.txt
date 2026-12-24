@@ -3,6 +3,7 @@ chalin
 discontiguous
 docplaster
 docregion
+Docsy
 enddocregion
 endprettify
 erlang
