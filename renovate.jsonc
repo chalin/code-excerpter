@@ -6,7 +6,7 @@
   "ignorePresets": ["security:minimumReleaseAgeNpm"],
   "lockFileMaintenance": { "enabled": false },
   "minimumReleaseAge": "7 days",
-  "schedule": ["* * * * 0"],
+  "schedule": ["* * * * 4"],
   "timezone": "UTC",
   "labels": ["dependencies"],
   "packageRules": [

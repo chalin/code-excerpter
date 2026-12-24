@@ -146,7 +146,8 @@ security alerts and opens security updates (both are repository settings).
   be found and removed. The age covers only the dependencies that Renovate
   itself updates. It does not cover their own dependencies, which npm resolves
   when the lock changes.
-- **Schedule**: Renovate opens its routine update pull requests on Sunday (UTC).
+- **Schedule**: Renovate opens its routine update pull requests in one weekly
+  window, set by `schedule`.
 - **Security updates**: a pull request that fixes a known vulnerability, from
   either bot, waits for neither the release age nor the schedule. Check the
   release date of the version it proposes before merging.
