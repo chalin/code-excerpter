@@ -23,7 +23,7 @@ Semver pins live in `package.json`; this table is orientation only.
 | Type checking         | `tsc` - see [Type checking](#type-checking)                          |
 | Command-line args     | `commander`                                                          |
 | Git hooks             | `husky` — [Git hooks](#git-hooks-husky)                              |
-| Dependency updates    | Renovate ([Dependency updates](#dependency-updates))                 |
+| Dependency updates    | [Renovate](#dependency-updates)                                      |
 
 ---
 
@@ -135,13 +135,13 @@ declaration step uses `tsconfig.build.json` to emit `.d.ts` for publishable
 ### Dependency updates
 
 **Renovate** opens the version-update pull requests, as set in `renovate.jsonc`.
-**Dependabot** only raises security alerts and opens security updates; both are
-repository settings.
+**Dependabot** only raises security alerts and opens security updates, for npm
+packages, through the repository's settings.
 
 For the settings shared with Docsy and their reasons, the action-pin
 requirements, and the checks before merging an action update, see [Dependency
 updates][] in Docsy's maintainer notes. One difference: no test guards the
-action-pin comments here, so check them in review.
+action-pin comments here, so check in review that each names a full version.
 
 ---
 
