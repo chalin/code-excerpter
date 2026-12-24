@@ -23,6 +23,7 @@ Semver pins live in `package.json`; this table is orientation only.
 | Type checking         | `tsc` - see [Type checking](#type-checking)                          |
 | Command-line args     | `commander`                                                          |
 | Git hooks             | `husky` — [Git hooks](#git-hooks-husky)                              |
+| Dependency updates    | [Renovate](#dependency-updates)                                      |
 
 ---
 
@@ -103,8 +104,6 @@ lint and format stay aligned.
 same file). Rule tweaks live there too; **line-length** is off so Markdown
 layout can follow Prettier without duplicate line-length enforcement.
 
-[markdownlint]: https://github.com/DavidAnson/markdownlint
-
 ### Link checking
 
 **lychee** checks repository links outside the Markdown-only linting path. CI
@@ -133,6 +132,17 @@ declaration step uses `tsconfig.build.json` to emit `.d.ts` for publishable
 - **Alternative considered:** `yargs`, `meow` — both are fine choices, but
   `commander` is the most common and has excellent TypeScript types.
 
+### Dependency updates
+
+**Renovate** opens the version-update pull requests, as set in `renovate.jsonc`.
+**Dependabot** only raises security alerts and opens security updates, for npm
+packages, through the repository's settings.
+
+For the settings shared with Docsy and their reasons, the action-pin
+requirements, and the checks before merging an action update, see [Dependency
+updates][] in Docsy's maintainer notes. One difference: no test guards the
+action-pin comments here, so check in review that each names a full version.
+
 ---
 
 ## Scripts
@@ -148,8 +158,6 @@ declaration step uses `tsconfig.build.json` to emit `.d.ts` for publishable
 | `scripts/git/` | `commit-msg.sh`, `pre-push.sh`, `is-wip.sh` |
 
 Implementation details stay in those files.
-
-[husky]: https://typicode.github.io/husky/
 
 ### NPM scripts
 
@@ -219,3 +227,9 @@ below states what it does / its purpose, not how it achieves that (see
 - `test:watch`: Re-runs Vitest during local iteration on tests.
 - `update:packages`: Refreshes dependency ranges via npm-check-updates; a manual
   review before commit is expected.
+
+<!-- prettier-ignore-start -->
+[Dependency updates]: https://www.docsy.dev/project/about/maintainer-notes/#dependency-updates
+[husky]: https://typicode.github.io/husky/
+[markdownlint]: https://github.com/DavidAnson/markdownlint
+<!-- prettier-ignore-end -->
