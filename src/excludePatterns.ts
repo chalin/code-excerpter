@@ -4,8 +4,7 @@
  */
 
 export type CompileExcludePatternsResult =
-  | { ok: true; patterns: RegExp[] }
-  | { ok: false; error: string };
+  { ok: true; patterns: RegExp[] } | { ok: false; error: string };
 
 /**
  * Builds one {@link RegExp} per string. On the first invalid pattern, returns

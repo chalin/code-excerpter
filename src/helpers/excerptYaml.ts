@@ -92,8 +92,7 @@ export type ExcerptYamlResolvedResult =
   | { status: 'region-not-found' };
 
 export type ExcerptYamlReadResult =
-  | ExcerptYamlResolvedResult
-  | { status: 'file-not-found' };
+  ExcerptYamlResolvedResult | { status: 'file-not-found' };
 
 export function formatExcerptYamlReadError(
   resolvedPath: string,

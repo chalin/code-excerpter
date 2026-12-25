@@ -25,13 +25,7 @@ const slashWrappedArgRe = /^\/(.*)\/$/;
 
 export type LinePredicate = (line: string) => boolean;
 export type ExcerptTransformOpName =
-  | 'from'
-  | 'to'
-  | 'skip'
-  | 'take'
-  | 'remove'
-  | 'retain'
-  | 'replace';
+  'from' | 'to' | 'skip' | 'take' | 'remove' | 'retain' | 'replace';
 
 export interface ExcerptTransformOp {
   name: ExcerptTransformOpName;
